@@ -97,7 +97,7 @@ module Client =
                     encoder.Configure(config)
 
                     // Timestamps are expressed in microseconds.
-                    let timestamp = float (Date.Now() * 1000)
+                    let timestamp = float (Date.Now()) * 1000.
                     let frame = new VideoFrame(canvas, VideoFrameInit(Timestamp = timestamp))
 
                     // Clone the frame, encode the clone, then the original.
