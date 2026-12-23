@@ -51,7 +51,7 @@ function encodeFrame(){
         drawFrame(canvas.getContext("2d"));
         const encoder=new globalThis.VideoEncoder(videoEncoderInit());
         encoder.configure(config);
-        const timestamp=Math.imul(Date.now(), 1000);
+        const timestamp=Date.now()*1000;
         const frame=new globalThis.VideoFrame(canvas, (r={},r.timestamp=timestamp,r));
         const clone=frame.clone();
         encoder.encode(clone);
