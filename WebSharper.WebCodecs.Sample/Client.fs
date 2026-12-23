@@ -45,7 +45,7 @@ module Client =
                     let bytes = Uint8Array(chunk.ByteLength)
                     chunk.CopyTo(bytes)
                     let line =
-                        sprintf "Encoded a %s chunk of %d bytes (timestamp %d µs); the copy is %d bytes long."
+                        sprintf "Encoded a %s chunk of %d bytes (timestamp %.0f µs); the copy is %d bytes long."
                             chunk.Type chunk.ByteLength chunk.Timestamp bytes.Length
                     chunkLog <- (if chunkLog = "" then line else chunkLog + "\n" + line)),
             error = fun err -> status := "Encoder error: " + string (err?message)

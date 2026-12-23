@@ -21,7 +21,7 @@ module Definition =
                 "sampleRate", T<float> // Sample rate in Hz
                 "numberOfFrames", T<int> // Number of frames in the sample
                 "numberOfChannels", T<int> // Number of channels
-                "timestamp", T<int> // Time in microseconds
+                "timestamp", T<float> // Time in microseconds
                 "data", TypedArray // Audio sample data
             ]
             Optional = [
@@ -61,8 +61,8 @@ module Definition =
             "sampleRate" =? T<float> // Read-only, sample rate in Hz
             "numberOfFrames" =? T<int> // Read-only, number of frames
             "numberOfChannels" =? T<int> // Read-only, number of channels
-            "duration" =? T<int> // Read-only, duration in microseconds
-            "timestamp" =? T<int> // Read-only, timestamp in microseconds
+            "duration" =? T<float> // Read-only, duration in microseconds
+            "timestamp" =? T<float> // Read-only, timestamp in microseconds
 
             "allocationSize" => AllocationSizeOptions?options ^-> T<int> // Returns required memory size
             "copyTo" => BufferData?destination * CopyToOptions?options ^-> T<unit> // Copies sample data
@@ -104,11 +104,11 @@ module Definition =
         Pattern.Config "EncodedAudioChunkInit" {
             Required = [
                 "type", T<string> // Indicates if this chunk is a key chunk
-                "timestamp", T<int> // Timestamp in microseconds
+                "timestamp", T<float> // Timestamp in microseconds
                 "data", TypedArray // Encoded audio data
             ]
             Optional = [
-                "duration", T<int> // Duration in microseconds
+                "duration", T<float> // Duration in microseconds
                 "transfer", !|T<ArrayBuffer> // Array of ArrayBuffers to transfer ownership
             ]
         }
@@ -120,8 +120,8 @@ module Definition =
         ]
         |+> Instance [
             "type" =? T<string> // Read-only: Key chunk type
-            "timestamp" =? T<int> // Read-only: Timestamp in microseconds
-            "duration" =? T<int> // Read-only: Duration in microseconds
+            "timestamp" =? T<float> // Read-only: Timestamp in microseconds
+            "duration" =? T<float> // Read-only: Duration in microseconds
             "byteLength" =? T<int> // Read-only: Length in bytes
 
             "copyTo" => BufferData?destination ^-> T<unit> // Copies encoded audio data
@@ -131,11 +131,11 @@ module Definition =
         Pattern.Config "EncodedVideoChunkInit" {
             Required = [
                 "type", T<string> // Indicates if this chunk is a key chunk
-                "timestamp", T<int> // Timestamp in microseconds
+                "timestamp", T<float> // Timestamp in microseconds
                 "data", TypedArray // Encoded video data
             ]
             Optional = [
-                "duration", T<int> // Duration in microseconds
+                "duration", T<float> // Duration in microseconds
                 "transfer", !|T<ArrayBuffer> // Array of ArrayBuffers to transfer ownership
             ]
         }
@@ -147,8 +147,8 @@ module Definition =
         ]
         |+> Instance [
             "type" =? T<string> // Read-only: Key chunk type
-            "timestamp" =? T<int> // Read-only: Timestamp in microseconds
-            "duration" =? T<int> // Read-only: Duration in microseconds
+            "timestamp" =? T<float> // Read-only: Timestamp in microseconds
+            "duration" =? T<float> // Read-only: Duration in microseconds
             "byteLength" =? T<int> // Read-only: Length in bytes
 
             "copyTo" => BufferData?destination ^-> T<unit>
@@ -339,7 +339,7 @@ module Definition =
         Pattern.Config "VideoFrameInit" {
             Required = []
             Optional = [
-                "duration", T<int> // Duration of the frame in microseconds
+                "duration", T<float> // Duration of the frame in microseconds
                 "timestamp", T<float> // Timestamp in microseconds
                 "alpha", T<string> // "keep" (default) or "discard"
                 "visibleRect", VisibleRect.Type // The visible rectangle of the frame
@@ -354,10 +354,10 @@ module Definition =
                 "format", T<string> // Pixel format: "I420", "RGBA", "BGRA", etc.
                 "codedWidth", T<int> // Width including padding
                 "codedHeight", T<int> // Height including padding
-                "timestamp", T<int> // Timestamp in microseconds
+                "timestamp", T<float> // Timestamp in microseconds
             ]
             Optional = [
-                "duration", T<int> // Duration of the frame in microseconds
+                "duration", T<float> // Duration of the frame in microseconds
                 "layout", !| LayoutEntry // Plane layout description
                 "visibleRect", VisibleRect.Type // The visible rectangle of the frame
                 "displayWidth", T<int> // Display width after aspect ratio adjustments
@@ -407,8 +407,8 @@ module Definition =
             "visibleRect" =? T<DOMRectReadOnly> // Read-only: DOMRectReadOnly for visible area
             "displayWidth" =? T<int> // Read-only: Adjusted display width
             "displayHeight" =? T<int> // Read-only: Adjusted display height
-            "duration" =? T<int> // Read-only: Duration in microseconds
-            "timestamp" =? T<int> // Read-only: Timestamp in microseconds
+            "duration" =? T<float> // Read-only: Duration in microseconds
+            "timestamp" =? T<float> // Read-only: Timestamp in microseconds
             "colorSpace" =? VideoColorSpace // Read-only: VideoColorSpace (would need separate binding)
 
             "allocationSize" => !?VideoAllocationSizeOptions?options ^-> T<int> // Returns required memory size
