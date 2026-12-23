@@ -96,7 +96,7 @@ function videoEncoderInit(){
   return{output:(chunk) => {
     const bytes=new Uint8Array(chunk.byteLength);
     chunk.copyTo(bytes);
-    const line="Encoded a "+toSafe(chunk.type)+" chunk of "+String(chunk.byteLength)+" bytes (timestamp "+String(chunk.timestamp)+" µs); the copy is "+String(bytes.length)+" bytes long.";
+    const line="Encoded a "+toSafe(chunk.type)+" chunk of "+String(chunk.byteLength)+" bytes (timestamp "+chunk.timestamp.toFixed(0)+" µs); the copy is "+String(bytes.length)+" bytes long.";
     return set_chunkLog(chunkLog()==""?line:chunkLog()+"\n"+line);
   }, error:(err) => status().Set("Encoder error: "+toStr(err.message))};
 }
